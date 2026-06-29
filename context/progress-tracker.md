@@ -1,48 +1,80 @@
 # Progress Tracker
 
-Update this file after every meaningful implementation change.
+Update this file after every meaningful application implementation change. Documentation-only maintenance should be noted only when it changes how future work should proceed.
 
-## Current Phase
+---
 
-- Complete: boilerplate cleanup and context alignment.
+## Current Status
 
-## Current Goal
+**Phase:** Boilerplate cleanup and context alignment
 
-- Maintain the admin boilerplate as a reusable starter with current stable-compatible packages and accurate context documentation.
+**Last completed:** Context files restored to the desired structure and updated in place to describe this reusable admin boilerplate.
 
-## Completed
+**Next:** Use this boilerplate as the base for a fresh project/repository, then specialize product context in place.
 
-- Removed the previous runtime style editor feature module, API route, layout provider, CSS hooks, env flag, package dependency, and old docs.
-- Added `tests/themeTweakerRemoved.test.ts` to guard against reintroducing active runtime style editor files, references, or dependencies.
-- Updated direct runtime packages to npm stable `latest` tags where compatible.
-- Updated dev packages to npm stable `latest` tags where compatible.
-- Held ESLint on the newest compatible stable major (`9.39.4`) because ESLint `10.6.0` crashes with the current `eslint-config-next@16.2.9` plugin stack.
-- Rewrote `context/` files so they describe this boilerplate rather than a copied project context.
-- Applied the safe `npm audit fix`; remaining audit findings are moderate issues in Next's nested `postcss`, where npm only offers a breaking downgrade.
+---
+
+## Progress
+
+### Boilerplate Foundation
+
+- [x] Next.js App Router shell exists.
+- [x] Supabase auth/profile/permission scaffolding exists.
+- [x] Shared UI primitives and common wrappers exist.
+- [x] Global token system exists in `src/app/globals.css`.
+- [x] Starter routes exist for dashboard, examples, users, reports, and profile.
+- [x] Upload patterns exist for avatars and optional generic file uploads.
+- [x] Runtime style editor feature removed from active code.
+- [x] Editor/agent local config folders removed for a cleaner starter.
+- [x] Existing Git metadata removed so a fresh repository can be initialized.
+
+### Context Alignment
+
+- [x] `project-overview.md` describes the reusable boilerplate instead of a client product.
+- [x] `architecture.md` matches current folders, stack, routes, auth, and storage.
+- [x] `ui-tokens.md` matches current `src/app/globals.css`.
+- [x] `ui-rules.md` describes current wrapper and token rules.
+- [x] `ui-registry.md` lists existing reusable common components.
+- [x] `code-standards.md` matches current aliases and project structure.
+- [x] `build-plan.md` is a reusable starter plan.
+- [x] Supabase docs no longer include client-specific project refs or demo accounts.
+
+### Package Maintenance
+
+- [x] Runtime and dev packages updated to current stable-compatible versions.
+- [x] ESLint held on `9.39.4` because ESLint `10.6.0` is not compatible with the current Next ESLint plugin stack.
+- [x] Safe `npm audit fix` applied.
+
+---
 
 ## In Progress
 
 - None.
 
+---
+
 ## Upcoming
 
-- Address existing lint warnings in app pages/components when that cleanup is requested.
-- Consider adding a dedicated `typecheck` script because `next.config.ts` currently ignores TypeScript build errors.
-- Consider removing direct `@/components/ui/*` imports from pages to satisfy the documented wrapper rule.
+- Initialize a fresh Git repository and connect the new GitHub remote when ready.
+- Resolve existing lint warnings if the boilerplate should ship with zero warnings.
+- Add a `typecheck` script if TypeScript checking should be separate from `next build`.
+- Decide whether optional R2 upload routes remain in the base boilerplate.
+- Decide whether `ThemeTokensPanel` remains in the Users area or is removed before publishing.
+
+---
+
+## Decisions Made During Build
+
+- The context file structure is part of the desired boilerplate and should be preserved.
+- Context files should be edited in place, not removed or collapsed into a different structure.
+- `src/app/globals.css` is the source of truth for UI tokens.
+- The boilerplate does not include a runtime style editor.
+- New projects should replace placeholder product content inside the existing context files.
+
+---
 
 ## Open Questions
 
-- Should this boilerplate keep Cloudflare R2 upload endpoints by default, or should R2 be optional documentation plus add-on code?
-- Should `ThemeTokensPanel` remain as a runtime-only user management helper, or should token editing be removed from the starter UI entirely?
-
-## Architecture Decisions
-
-- The boilerplate does not include a runtime style editor.
-- UI customization belongs in `src/app/globals.css` tokens and common wrappers.
-- Package versions should target stable releases, but compatibility with the active Next/tooling stack takes precedence over blindly installing an incompatible major.
-
-## Session Notes
-
-- Use `npm outdated` to check direct package freshness.
-- Use `npm ls eslint eslint-config-next` after ESLint updates because npm `latest` can be ahead of Next's plugin compatibility.
-- Run `npm test`, `npm run lint`, and `npm run build` before handing off package or context changes.
+- Should the boilerplate enforce zero lint warnings before initial publication?
+- Should optional R2 upload support stay installed by default?
+- Should `ThemeTokensPanel` be kept as a lightweight runtime demo control or removed?

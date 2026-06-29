@@ -2,12 +2,16 @@
 
 Use this workflow to test auth, database, storage, and permission changes before applying anything to a remote Supabase project.
 
+---
+
 ## Prerequisites
 
 1. Docker Desktop is installed and running.
 2. Project dependencies are installed with `npm install`.
 3. Supabase CLI is available through the project dev dependency.
 4. Remote link commands require a Supabase account with access to the target project.
+
+---
 
 ## Commands
 
@@ -38,6 +42,8 @@ Then run the app:
 npm run dev:local
 ```
 
+---
+
 ## Local Environment Template
 
 `supabase/local.env.example` documents the local values expected by the app:
@@ -47,7 +53,7 @@ npm run dev:local
 - `SUPABASE_SERVICE_ROLE_KEY`
 - `ADMIN_EMAILS`
 
-R2 uploads require additional uncommitted env vars in `.env.local` when testing those endpoints:
+Optional R2 uploads require additional uncommitted env vars in `.env.local`:
 
 - `R2_ACCOUNT_ID`
 - `R2_ACCESS_KEY_ID`
@@ -55,11 +61,15 @@ R2 uploads require additional uncommitted env vars in `.env.local` when testing 
 - `R2_BUCKET_NAME`
 - `R2_PUBLIC_URL`
 
+---
+
 ## Data Safety
 
 - Do not commit real project refs, anon keys, service-role keys, or R2 credentials.
 - Do not commit database dumps that include auth users, identities, password hashes, refresh tokens, sessions, MFA, OAuth, SSO, SAML, or WebAuthn data.
 - Store any local snapshots in ignored paths such as `supabase/.snapshots/`.
+
+---
 
 ## Current Boilerplate State
 
